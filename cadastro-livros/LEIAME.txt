@@ -1,0 +1,40 @@
+QUESTAO 02 - CATALOGO DE LIVROS (API RESTful)
+Java 21 + Spring Boot 4.2.0 + MySQL
+
+COMO RODAR
+1. Abrir a pasta cadastro-livros no IntelliJ IDEA (File > Open) e esperar o Maven baixar as dependencias.
+2. Ligar o MySQL Server. Conferir usuario e senha em src/main/resources/application.properties
+   (spring.datasource.username / spring.datasource.password). O banco biblioteca_db e criado sozinho.
+3. Rodar a classe CadastroLivrosApplication (botao verde de play).
+4. Esperar no console: "Started CadastroLivrosApplication" e "Tomcat started on port 8081".
+
+ENDERECOS
+- API:        http://localhost:8081/livros
+- Swagger UI: http://localhost:8081/swagger-ui.html
+
+ROTAS
+POST   /livros        cadastrar          201 Created
+GET    /livros        listar todos       200 OK
+GET    /livros/{id}   consultar por id   200 OK  (404 se nao existir)
+PUT    /livros/{id}   atualizar          200 OK  (404 se nao existir)
+DELETE /livros/{id}   excluir            204 No Content (404 se nao existir)
+Dados invalidos em POST/PUT: 400 Bad Request
+
+VALIDACAO DA QUESTAO
+quantidadeExemplares: obrigatorio, numero inteiro, igual ou superior a zero.
+titulo, autor e genero: obrigatorios (nao podem vir vazios).
+
+EXEMPLO DE JSON
+{
+  "titulo": "Dom Casmurro",
+  "autor": "Machado de Assis",
+  "genero": "Romance",
+  "quantidadeExemplares": 5
+}
+
+BRUNO
+Abrir a colecao da pasta "bruno" (Open Collection), escolher o ambiente "Local"
+e executar as requisicoes 01 a 07 na ordem.
+
+MYSQL WORKBENCH
+SELECT * FROM biblioteca_db.livros;

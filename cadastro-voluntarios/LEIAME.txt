@@ -1,0 +1,40 @@
+QUESTAO 18 - CADASTRO DE VOLUNTARIOS (API RESTful)
+Java 21 + Spring Boot 4.2.0 + MySQL
+
+COMO RODAR
+1. Abrir a pasta cadastro-voluntarios no IntelliJ IDEA (File > Open) e esperar o Maven baixar as dependencias.
+2. Ligar o MySQL Server. Conferir usuario e senha em src/main/resources/application.properties
+   (spring.datasource.username / spring.datasource.password). O banco voluntarios_db e criado sozinho.
+3. Rodar a classe CadastroVoluntariosApplication (botao verde de play).
+4. Esperar no console: "Started CadastroVoluntariosApplication" e "Tomcat started on port 8081".
+
+ENDERECOS
+- API:        http://localhost:8081/voluntarios
+- Swagger UI: http://localhost:8081/swagger-ui.html
+
+ROTAS
+POST   /voluntarios        cadastrar          201 Created
+GET    /voluntarios        listar todos       200 OK
+GET    /voluntarios/{id}   consultar por id   200 OK  (404 se nao existir)
+PUT    /voluntarios/{id}   atualizar          200 OK  (404 se nao existir)
+DELETE /voluntarios/{id}   excluir            204 No Content (404 se nao existir)
+Dados invalidos em POST/PUT: 400 Bad Request
+
+VALIDACAO DA QUESTAO
+email: obrigatorio e com formato valido (nome@dominio.extensao).
+nomeCompleto, telefone e areaAtuacao: obrigatorios (nao podem vir vazios).
+
+EXEMPLO DE JSON
+{
+  "nomeCompleto": "Ana Beatriz Souza",
+  "email": "ana.souza@email.com",
+  "telefone": "(92) 99123-4567",
+  "areaAtuacao": "Educacao"
+}
+
+BRUNO
+Abrir a colecao da pasta "bruno" (Open Collection), escolher o ambiente "Local"
+e executar as requisicoes 01 a 07 na ordem.
+
+MYSQL WORKBENCH
+SELECT * FROM voluntarios_db.voluntarios;

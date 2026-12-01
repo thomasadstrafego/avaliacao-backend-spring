@@ -1,0 +1,28 @@
+meta {
+  name: 01 - Cadastrar livro
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/livros
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "titulo": "Dom Casmurro",
+    "autor": "Machado de Assis",
+    "genero": "Romance",
+    "quantidadeExemplares": 5
+  }
+}
+
+vars:post-response {
+  livroId: res.body.id
+}
+
+assert {
+  res.status: eq 201
+}

@@ -1,0 +1,24 @@
+meta {
+  name: 05 - Cadastrar com dados invalidos (400)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/livros
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "titulo": "",
+    "autor": "Machado de Assis",
+    "genero": "Romance",
+    "quantidadeExemplares": -3
+  }
+}
+
+assert {
+  res.status: eq 400
+}

@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "Cadastro de Voluntarios",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

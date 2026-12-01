@@ -1,0 +1,28 @@
+meta {
+  name: 01 - Cadastrar voluntário
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/voluntarios
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "nomeCompleto": "Ana Beatriz Souza",
+    "email": "ana.souza@email.com",
+    "telefone": "(92) 99123-4567",
+    "areaAtuacao": "Educação"
+  }
+}
+
+vars:post-response {
+  voluntarioId: res.body.id
+}
+
+assert {
+  res.status: eq 201
+}

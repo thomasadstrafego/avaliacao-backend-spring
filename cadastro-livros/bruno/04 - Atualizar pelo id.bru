@@ -1,0 +1,24 @@
+meta {
+  name: 04 - Atualizar pelo id
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/livros/{{livroId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "titulo": "Dom Casmurro",
+    "autor": "Machado de Assis",
+    "genero": "Romance clássico",
+    "quantidadeExemplares": 8
+  }
+}
+
+assert {
+  res.status: eq 200
+}

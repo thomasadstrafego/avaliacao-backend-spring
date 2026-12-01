@@ -1,0 +1,7 @@
+# pacotes de entrega e logs locais
+*.zip
+*.log
+
+# IDE e build (cada projeto tambem tem o seu .gitignore)
+.idea/
+target/
