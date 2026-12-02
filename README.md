@@ -1,6 +1,6 @@
 # Avaliação Parcial · Desenvolvimento Back-End
 
-Duas APIs RESTful em **Java 21 + Spring Boot 4 + MySQL**, uma por questão da avaliação. Cada pasta é um projeto Maven independente.
+Duas APIs RESTful em **Java 21 + Spring Boot 4 + MySQL**, uma por questão da avaliação. Cada pasta é um projeto Gradle independente.
 
 | Questão | Pasta | Rota | Banco |
 |---|---|---|---|
@@ -49,14 +49,14 @@ Dados inválidos em POST ou PUT devolvem **400 Bad Request** com a lista dos cam
 ## Como rodar
 
 1. Ter o MySQL Server ligado na porta 3306. O usuário e a senha ficam em `src/main/resources/application.properties` (`spring.datasource.username` e `spring.datasource.password`). O banco é criado sozinho na primeira execução.
-2. Abrir a pasta do projeto no IntelliJ IDEA e esperar o Maven baixar as dependências.
+2. Abrir a pasta do projeto no IntelliJ IDEA e esperar o Gradle baixar as dependências.
 3. Rodar a classe principal (`CadastroLivrosApplication` ou `CadastroVoluntariosApplication`).
 4. Esperar no console `Tomcat started on port 8081`.
 
 Pela linha de comando, dentro da pasta do projeto:
 
 ```
-./mvnw spring-boot:run
+./gradlew bootRun
 ```
 
 Os dois projetos usam a porta 8081, então roda um de cada vez.

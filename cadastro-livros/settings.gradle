@@ -1,0 +1,6 @@
+plugins {
+	// Baixa sozinho o JDK 21 pedido no build.gradle, caso a maquina nao tenha um instalado
+	id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
+rootProject.name = 'cadastro-livros'

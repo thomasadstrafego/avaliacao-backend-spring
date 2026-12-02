@@ -2,7 +2,7 @@ QUESTAO 18 - CADASTRO DE VOLUNTARIOS (API RESTful)
 Java 21 + Spring Boot 4.2.0 + MySQL
 
 COMO RODAR
-1. Abrir a pasta cadastro-voluntarios no IntelliJ IDEA (File > Open) e esperar o Maven baixar as dependencias.
+1. Abrir a pasta cadastro-voluntarios no IntelliJ IDEA (File > Open) e esperar o Gradle baixar as dependencias.
 2. Ligar o MySQL Server. Conferir usuario e senha em src/main/resources/application.properties
    (spring.datasource.username / spring.datasource.password). O banco voluntarios_db e criado sozinho.
 3. Rodar a classe CadastroVoluntariosApplication (botao verde de play).
